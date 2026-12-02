@@ -67,7 +67,11 @@ def _utc_text(record: ImageRecord) -> str:
         return "time unknown"
     if moment.tzinfo is None:
         moment = moment.replace(tzinfo=timezone.utc)
-    return moment.astimezone(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
+    utc = moment.astimezone(timezone.utc)
+    text = utc.strftime("%Y-%m-%d %H:%M:%S")
+    if utc.microsecond:
+        text += f".{utc.microsecond // 1000:03d}"
+    return f"{text} UTC"
 
 
 def format_title(record: ImageRecord, index: int, total: int) -> str:

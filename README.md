@@ -48,6 +48,17 @@ argument, the viewer reads `FOGGY_VISION_DATABASE`, which may also be either
 form. The image tree defaults to the sibling `images\` directory; use
 `--images-dir DIR` if it lives elsewhere.
 
+To have the viewer advance on its own, pass `--slideshow SECONDS`:
+
+```powershell
+foggy-vision-viewer --db F:\data\foggyvision\database.sqlite3 --slideshow 5
+```
+
+It steps forward to the next image every five seconds and stops on the last
+one. Manual navigation (arrow keys, Home/End, or switching the View role)
+restarts the countdown, and frames with no image for the selected role do not
+stall it.
+
 ## Remote datasets (SFTP)
 
 Install the optional transport:
@@ -100,7 +111,8 @@ command-line options are needed. Local use does not require `paramiko`.
 - **Volume** — fog volume name.
 - **Skybox** — the skybox name recorded for the view. Databases imported before
   skybox metadata existed show only `All` here.
-- **Session** — the `YYYY-MM-DD_HH-MM-SS` import session.
+- **Session** — the import session folder name; both
+  `YYYY-MM-DD_HH-MM-SS` and `YYYY-MM-DD_HH-MM-SS-<millis>_pid<pid>` are shown.
 - **Visibility (m)** — inclusive min/max on the resolved visibility value.
 
 `All` (or a blank visibility field) disables that filter. Filters use native
@@ -129,6 +141,7 @@ continues.
 | `1` – `4` | Color / Distance / Normalized distance / Validity |
 | `Enter` in a filter field | Apply the query |
 | `Apply` button | Run the query and reset to the first result |
+| `--slideshow SECONDS` (CLI) | Auto-advance every SECONDS seconds |
 
 Arrow keys are ignored while a filter widget or dropdown has focus.
 

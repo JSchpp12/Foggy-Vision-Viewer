@@ -100,6 +100,24 @@ def test_format_detail_time_unknown():
     assert "Masks:      none" in text
 
 
+def test_format_detail_shows_milliseconds():
+    record = ImageRecord(
+        path="session/Frame-0.png",
+        format="color",
+        width=10,
+        height=10,
+        session="2026-11-21_14-57-24-314_pid38604",
+        captured_at=datetime(
+            2026, 11, 21, 14, 57, 24, 314000, tzinfo=timezone.utc
+        ),
+    )
+    text = format_detail(record)
+    assert (
+        "Session:    2026-11-21_14-57-24-314_pid38604"
+        "  (2026-11-21 14:57:24.314 UTC)"
+    ) in text
+
+
 def test_format_path(library):
     record = _record(library, FRAME_A)
     assert format_path(record, "color") == f"{FRAME_A}  ·  Color  ·  64x48"

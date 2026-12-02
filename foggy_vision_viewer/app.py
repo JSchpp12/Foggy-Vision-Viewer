@@ -19,6 +19,7 @@ from .filters import (
     natural_sort,
 )
 from .image_cache import Decoder, ImageCache, key_for
+from .slideshow import Slideshow
 from .info import (
     MEDIA_ROLES,
     ROLE_ORDER,
@@ -51,6 +52,7 @@ class ViewerApp:
         decode: Optional[Decoder] = None,
         prefetch_radius: int = PREFETCH_RADIUS,
         display_label: Optional[str] = None,
+        slideshow_seconds: Optional[int] = None,
     ) -> None:
         self.lib = library
         self.root = root if root is not None else tk.Tk()
@@ -74,6 +76,9 @@ class ViewerApp:
 
         self.cache = ImageCache(decode=decode)
         self._prefetch_radius = prefetch_radius
+        self.slideshow = Slideshow(
+            self.root, slideshow_seconds, self._slideshow_advance
+        )
 
         self._values = combobox_values(self.lib)
         self.scene_var = tk.StringVar(value=ALL)
@@ -262,6 +267,7 @@ class ViewerApp:
 
     def apply(self) -> None:
         """Validate the form, run the query, and reset to the first image."""
+        self.slideshow.cancel()
         try:
             filters = filters_from_values(
                 scene=self.scene_var.get(),
@@ -344,6 +350,7 @@ class ViewerApp:
     def _show_index(self, index: int) -> None:
         total = len(self.records)
         if total == 0:
+            self.slideshow.cancel()
             self.index = -1
             self._current_key = None
             self._set_info("", "", "")
@@ -361,6 +368,7 @@ class ViewerApp:
 
         if path is None:
             self._show_message(f"No '{label}' image for this frame")
+            self._schedule_slideshow()  # keep advancing past missing media
             return
 
         neighbors = []
@@ -380,6 +388,29 @@ class ViewerApp:
             self._render(image)
         else:
             self._show_message("Loading…")
+
+        self._schedule_slideshow()
+
+    # ----------------------------------------------------------------- slideshow
+
+    def _schedule_slideshow(self) -> None:
+        """(Re)start the countdown, if there is a next image to advance to."""
+        if (
+            self._closed
+            or not self.records
+            or self.index >= len(self.records) - 1
+        ):
+            self.slideshow.cancel()  # nothing left to advance to; stop here
+            return
+        self.slideshow.restart()
+
+    def _slideshow_advance(self) -> None:
+        """Timer callback: move one image forward (which restarts the timer)."""
+        if self._closed or not self.records:
+            return
+        if self.index >= len(self.records) - 1:
+            return
+        self._show_index(self.index + 1)
 
     # ------------------------------------------------------------------ polling
 
@@ -506,6 +537,7 @@ class ViewerApp:
         if self._closed:
             return
         self._closed = True
+        self.slideshow.close()
         if self._resize_job is not None:
             try:
                 self.root.after_cancel(self._resize_job)

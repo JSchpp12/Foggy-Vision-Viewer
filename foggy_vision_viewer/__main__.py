@@ -32,6 +32,12 @@ def _parser() -> argparse.ArgumentParser:
         ),
     )
     parser.add_argument(
+        "--slideshow",
+        metavar="SECONDS",
+        type=int,
+        help="Automatically advance to the next image every SECONDS seconds",
+    )
+    parser.add_argument(
         "--version", action="version", version=f"%(prog)s {__version__}"
     )
     return parser
@@ -42,7 +48,11 @@ def _log(message: str) -> None:
 
 
 def main(argv: Optional[list[str]] = None) -> int:
-    args = _parser().parse_args(argv)
+    parser = _parser()
+    args = parser.parse_args(argv)
+
+    if args.slideshow is not None and args.slideshow <= 0:
+        parser.error("--slideshow must be a positive number of seconds")
 
     try:
         from foggy_vision_loader import (
@@ -120,7 +130,9 @@ def main(argv: Optional[list[str]] = None) -> int:
     from .app import ViewerApp
 
     try:
-        app = ViewerApp(library, **viewer_kwargs)
+        app = ViewerApp(
+            library, slideshow_seconds=args.slideshow, **viewer_kwargs
+        )
     except tk.TclError as exc:
         _log(f"could not open the window: {exc}")
         library.close()

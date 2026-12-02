@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "foggy-vision-viewer"
-version = "0.4.0"
+version = "0.5.0"
 description = "Desktop image and ray-mask browser for FoggyVision datasets"
 readme = "README.md"
 requires-python = ">=3.10"
