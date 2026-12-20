@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "foggy-vision-viewer"
-version = "0.5.0"
+version = "0.5.1"
 description = "Desktop image and ray-mask browser for FoggyVision datasets"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -15,16 +15,6 @@ dependencies = [
   "imagecodecs>=2024",
 ]
 keywords = ["foggyvision", "fog", "visibility", "viewer", "images"]
-classifiers = [
-  "Programming Language :: Python :: 3",
-  "Programming Language :: Python :: 3 :: Only",
-  "Programming Language :: Python :: 3.10",
-  "Programming Language :: Python :: 3.11",
-  "Programming Language :: Python :: 3.12",
-  "Programming Language :: Python :: 3.13",
-  "Operating System :: OS Independent",
-  "Topic :: Multimedia :: Graphics :: Viewers",
-]
 
 [project.optional-dependencies]
 sftp = ["paramiko>=3.4"]

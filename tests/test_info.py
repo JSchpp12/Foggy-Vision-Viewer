@@ -67,7 +67,7 @@ def test_format_detail(library):
     assert "Scene:      terrain_a  (real, coverage 18.00 mi)" in text
     assert "Skybox:     sky_a" in text
     assert "Camera:     id 1 · pos (0.00, 15.00, 0.00)" in text
-    assert "Fog:        marched · volume vol_a" in text
+    assert "Fog:        marched · volume vol_a · visibility 1,000 m" in text
     assert "Visibility: 1,000.00 m (0.62 mi)  [ray_including_invalid]" in text
     assert "simple:    —" in text
     assert "including: avg 1,000.00 · med 1,100.00 · min 800.00 · rays 900" in text

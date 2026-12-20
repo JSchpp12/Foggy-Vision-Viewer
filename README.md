@@ -1,7 +1,7 @@
 # Foggy Vision Viewer
 
 Desktop browser for FoggyVision synthetic fog datasets. It reads a database
-built by the FoggyVision project's `fogvis-cli import` command and shows the
+built by `fogvis-cli import` from the loader package and shows the
 color frame plus all three ray masks, with filters and renderer metadata.
 
 The viewer is read-only: it never scans, imports, or modifies a dataset.
@@ -22,10 +22,10 @@ on the normalized-distance masks.
 
 ## Build a dataset
 
-Use FoggyVision's importer (from its own checkout):
+Use the loader's importer (installed above):
 
 ```powershell
-python -m fogvis.cli import --database media\db --images media\test
+fogvis-cli import --database media\db --images media\test
 ```
 
 A database directory contains `database.sqlite3` and an `images\` tree.
@@ -149,7 +149,7 @@ Arrow keys are ignored while a filter widget or dropdown has focus.
 
 The panel shows the relative media path and role, session folder and UTC
 capture time, image dimensions, scene/terrain and coverage, skybox name, camera
-position and look direction, fog type/volume/density/multiplier, the resolved
+position and look direction, fog type/volume/visibility distance/multiplier, the resolved
 visibility in
 meters and miles with the metric used, all three metrics' raw
 average/median/min/ray-count values, and which masks exist for the frame.
@@ -157,6 +157,7 @@ average/median/min/ray-count values, and which masks exist for the frame.
 ## Notes
 
 - Skybox filtering and the info-panel line require loader 0.3.0 or newer.
+  Exponential-fog visibility distance requires loader 0.4.1 or newer.
   Legacy databases without skybox metadata still open; the Skybox dropdown
   contains only `All` and the panel shows `—`.
 - Visibility uses the loader's auto-fallback: `simple`, else

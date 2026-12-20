@@ -107,8 +107,10 @@ def format_detail(record: ImageRecord) -> str:
         fog_parts.append(record.fog_type)
     if record.fog_volume_name:
         fog_parts.append(f"volume {record.fog_volume_name}")
-    if record.exp_fog_density is not None:
-        fog_parts.append(f"density {_number(record.exp_fog_density, 3)}")
+    if record.exp_fog_visibility_distance is not None:
+        fog_parts.append(
+            f"visibility {_number(record.exp_fog_visibility_distance, 0)} m"
+        )
     if record.marched_density_multiplier is not None:
         fog_parts.append(
             f"multiplier {_number(record.marched_density_multiplier, 3)}"
