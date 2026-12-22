@@ -38,7 +38,7 @@ CREATE TABLE fog(
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     typeID INTEGER NOT NULL,
     sceneID INTEGER NOT NULL,
-    expFogDensity REAL,
+    expFogVisibilityDistance REAL,
     marchedDefaultDensity REAL,
     marchedDensityMultiplier REAL,
     volumeName TEXT
@@ -107,7 +107,7 @@ class Frame:
     fog_type: str = "marched"
     fog_volume: str = "vol_a"
     skybox: str | None = None
-    density: float = 0.6
+    visibility_distance: float = 0.6
     multiplier: float = 0.1
     width: int = 64
     height: int = 48
@@ -215,13 +215,13 @@ def build_db(
                 continue
             cursor.execute(
                 """INSERT INTO fog (
-                       typeID, sceneID, expFogDensity, marchedDefaultDensity,
+                       typeID, sceneID, expFogVisibilityDistance, marchedDefaultDensity,
                        marchedDensityMultiplier, volumeName
                    ) VALUES (?, ?, ?, 0.0, ?, ?)""",
                 (
                     fog_type_id,
                     scene_id,
-                    frame.density,
+                    frame.visibility_distance,
                     frame.multiplier,
                     frame.fog_volume,
                 ),

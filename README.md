@@ -149,7 +149,7 @@ Arrow keys are ignored while a filter widget or dropdown has focus.
 
 The panel shows the relative media path and role, session folder and UTC
 capture time, image dimensions, scene/terrain and coverage, skybox name, camera
-position and look direction, fog type/volume/density/multiplier, the resolved
+position and look direction, fog type/volume/visibility distance/multiplier, the resolved
 visibility in
 meters and miles with the metric used, all three metrics' raw
 average/median/min/ray-count values, and which masks exist for the frame.
