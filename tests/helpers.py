@@ -107,7 +107,7 @@ class Frame:
     fog_type: str = "marched"
     fog_volume: str = "vol_a"
     skybox: str | None = None
-    visibility_distance: float = 0.6
+    visibility_distance: float = 1000.0
     multiplier: float = 0.1
     width: int = 64
     height: int = 48

@@ -109,7 +109,7 @@ def format_detail(record: ImageRecord) -> str:
         fog_parts.append(f"volume {record.fog_volume_name}")
     if record.exp_fog_visibility_distance is not None:
         fog_parts.append(
-            f"visibility distance {_number(record.exp_fog_visibility_distance)} m"
+            f"visibility {_number(record.exp_fog_visibility_distance, 0)} m"
         )
     if record.marched_density_multiplier is not None:
         fog_parts.append(
